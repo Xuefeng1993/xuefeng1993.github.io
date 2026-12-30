@@ -5,8 +5,33 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="referrer" content="no-referrer">
-  <meta name="robots" content="noindex,nofollow">
-  <title>冯学锋 · Xuefeng Feng</title>
+  <meta name="robots" content="index,follow">
+  <title>冯学锋 · Xuefeng Feng | 相对论与引力波</title>
+  <meta name="author" content="冯学锋 (Xuefeng Feng)">
+  <meta name="description" content="冯学锋（Xuefeng Feng）的个人学术主页，介绍数学相对论、数值相对论和引力波研究，收录黑洞几何、双黑洞初始数据与致密双星波形建模等方向的论文和中英文导读。">
+  <link rel="canonical" href="https://xuefeng1993.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://xuefeng1993.github.io/",
+    "name": "冯学锋 · Xuefeng Feng",
+    "inLanguage": ["zh-CN", "en"],
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://xuefeng1993.github.io/#name",
+      "name": "冯学锋",
+      "alternateName": "Xuefeng Feng",
+      "givenName": "Xuefeng",
+      "familyName": "Feng",
+      "url": "https://xuefeng1993.github.io/",
+      "knowsAbout": [
+        "数学相对论", "数值相对论", "引力波",
+        "Mathematical relativity", "Numerical relativity", "Gravitational waves"
+      ]
+    }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMyIDI0IDI0KSIgc3Ryb2tlPSIjMTMyYjQzIj4KICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjE1LjUiIHN0cm9rZS13aWR0aD0iMS43NSIvPgogICAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMjQiIHJ4PSIyNSIgcnk9IjYuNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Ik05IDI1LjdhMTUuNCAxNS40IDAgMCAwIDMwIDBRMjQgMzUuOCA5IDI1LjdaIiBmaWxsPSIjMTMyYjQzIi8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjMxLjgiIGN5PSIxMC41IiByPSI0LjEiIGZpbGw9IiNiZjUwMmMiIHN0cm9rZT0iI2ZhZjlmNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPC9zdmc+Cg==">
   <style>:root{
   --paper:#faf9f5;
@@ -559,6 +584,9 @@ dialog i{color:var(--accent);font-size:22px}
   const links = all('nav a');
   const sections = links.map(a => one(a.hash));
   const plate = one('#plate');
+  const cnTitle = document.title;
+  const description = one('meta[name="description"]');
+  const cnDescription = description.content;
 
   function menu(open) {
     nav.classList.toggle('expanded', open);
@@ -603,7 +631,10 @@ dialog i{color:var(--accent);font-size:22px}
   all('[data-related]').forEach(a => a.addEventListener('click', () => filterPapers(a.dataset.related)));
   function changeLanguage(lang) {
     root.lang = lang;
-    document.title = lang === 'en' ? 'Xuefeng Feng · 冯学锋' : '冯学锋 · Xuefeng Feng';
+    document.title = lang === 'en' ? 'Xuefeng Feng · 冯学锋 | Relativity and Gravitational Waves' : cnTitle;
+    description.content = lang === 'en'
+      ? 'Xuefeng Feng (冯学锋) studies mathematical relativity, numerical relativity and gravitational waves. Explore selected papers and bilingual research guides.'
+      : cnDescription;
     all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(lang===b.dataset.lang)));
     scrollState();
   }
