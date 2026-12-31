@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://xuefeng1993.github.io/gravitational-wave-theory.html">
+<meta name="description" content="How do two compact objects in orbit generate gravitational waves, and how does the waveform change as the orbit evolves? We begin with wave generation and propagation in linearized gravity. We then study three approaches to computing waveforms from compact binaries using post-Newtonian theory, black hole perturbation theory and numerical relativity.">
+<title>Gravitational Wave Theory · Xuefeng Feng</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMyIDI0IDI0KSIgc3Ryb2tlPSIjMTMyYjQzIj4KICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjE1LjUiIHN0cm9rZS13aWR0aD0iMS43NSIvPgogICAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMjQiIHJ4PSIyNSIgcnk9IjYuNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Ik05IDI1LjdhMTUuNCAxNS40IDAgMCAwIDMwIDBRMjQgMzUuOCA5IDI1LjdaIiBmaWxsPSIjMTMyYjQzIi8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjMxLjgiIGN5PSIxMC41IiByPSI0LjEiIGZpbGw9IiNiZjUwMmMiIHN0cm9rZT0iI2ZhZjlmNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPC9zdmc+Cg==">
+<style>:root{
+  --paper:#faf9f5;
+  --ink:#122c46;
+  --body:#344b5f;
+  --soft:#586979;
+  --accent:#b34624;
+  --rule:#ccd1d1;
+  --serif:"Baskerville","Times New Roman","Songti SC","Noto Serif CJK SC",SimSun,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  --head:82px;
+  scroll-padding-top:var(--head);
+  scroll-behavior:smooth;
+  text-rendering:optimizeLegibility;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang="zh-CN"] body [lang="en"],html[lang="en"] body [lang="zh-CN"],[hidden],.symbols{display:none!important}
+.mobile{display:none}
+::selection{background:#f4d9c6;color:#11273d}
+a{color:inherit;text-decoration:none}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:3px}
+button:not(.figure),a,.icon{transition:color .23s,background-color .23s,transform .23s}
+.icon{display:block;width:18px;height:18px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+.shell{width:min(84%,1170px);margin:0 auto}
+.skip{position:fixed;left:20px;top:-80px;z-index:5;background:var(--ink);color:white;padding:10px}
+.skip:focus{top:10px}
+header{position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--rule)}
+.masthead,nav,.brand,.language,.actions,.primary,.plain,.figlabel,.section-head,.section-head>div,.switch button,.meta,.tools,.tools a,.tools button,footer{display:flex;align-items:center}
+.masthead{height:calc(var(--head) - 1px)}
+.brand{gap:11px;letter-spacing:-.035em;font:600 26px/1 var(--serif);white-space:nowrap}
+.brand img{display:block}
+nav{gap:clamp(30px,3.1vw,52px);margin-left:auto;font-size:15px;font-weight:500}
+nav a{position:relative;padding:12px 0;letter-spacing:.04em}
+nav a:after{content:'';position:absolute;bottom:1px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .24s}
+nav a[aria-current]:after{transform:scaleX(1)}
+.language{position:relative;margin-left:38px;padding-left:30px;gap:4px;font-size:14px}
+.language:before{position:absolute;left:0;content:'';height:20px;border-left:1px solid #bdc4c8}
+.language .icon{margin-right:4px}
+.language button{height:42px;min-width:26px;color:var(--soft);font-weight:450}
+.language button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.language span{opacity:.38}
+.hero{display:grid;grid-template-columns:42% 58%;align-items:center;min-height:clamp(430px,37.8vw,531px);padding:22px 0 26px}
+.intro{padding:20px 0;position:relative;z-index:1;pointer-events:none}
+.intro>*{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.18em;color:var(--accent)}
+.eyebrow:before{content:'';width:34px;height:1.5px;background:var(--accent)}
+h1{font:600 clamp(70px,6.35vw,94px)/1.14 var(--serif);letter-spacing:.055em;margin:23px 0 19px -.035em}
+html[lang=en] h1{font-size:clamp(58px,5.65vw,83px);font-weight:500;letter-spacing:-.05em;line-height:1.13;text-wrap:balance}
+.bio{color:var(--body);max-width:24em;font-size:clamp(16px,1.3vw,18px);letter-spacing:.025em;line-height:1.95;text-wrap:balance}
+.bio[lang=en]{font-size:clamp(17px,1.42vw,19px);line-height:1.68;letter-spacing:0}
+.appointment{font-size:clamp(16px,1.22vw,17px);line-height:1.5;margin:-5px 0 17px;max-width:min(24em,96%);text-wrap:balance}
+.appointment strong{display:block;font-weight:600;margin-bottom:2px}
+.appointment a{color:var(--body)}
+.appointment .icon,.orcid .icon{display:inline-block;vertical-align:-.08em;width:15px;height:15px;margin-left:4px;color:var(--accent)}
+.contact{display:flex;align-items:center;flex-wrap:wrap;column-gap:18px;margin-top:9px;font-size:16px}
+.contact a{display:inline-flex;align-items:center;min-height:40px}
+.email{gap:9px}
+.email .icon{color:var(--accent)}
+.orcid{font-weight:500;font-size:14px}
+.orcid:before{content:"";height:16px;border-left:1px solid var(--rule);margin-right:18px}
+.contact a:hover,.appointment a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.actions{margin-top:19px;gap:34px;font-size:15px;font-weight:500}
+.primary,.plain{gap:14px;min-height:46px;justify-content:center}
+.primary{padding:0 23px;color:white;background:var(--ink);border-radius:5px}
+.plain{gap:10px}
+.primary .icon{width:17px}
+.figure{width:109%;margin-left:-4.5%;position:relative;display:block;isolation:isolate;background:var(--paper);cursor:zoom-in}
+.hole{display:block;height:auto;width:100%;mix-blend-mode:multiply}
+.engraving{width:100%;position:absolute;inset:0}
+.figlabel{position:absolute;bottom:1.4%;right:5%;gap:10px;color:var(--soft);font-size:12px;letter-spacing:.035em}
+.figlabel i,dialog i{font:italic 15px/1.25 var(--serif);letter-spacing:0}
+.figlabel .icon{width:15px;height:15px}
+main>section+section{border-top:1px solid #abb6bb}
+.section-head{min-height:107px;justify-content:space-between;gap:20px}
+.section-head>div{gap:20px}
+h2{font:600 36px/1.26 var(--serif);letter-spacing:.025em}
+html[lang=en] h2{font-weight:500;letter-spacing:-.028em;font-size:41px}
+.notice{font-size:14px;color:var(--soft);border-left:1px solid var(--rule);padding-left:19px;line-height:1.3;white-space:nowrap}
+.section-head .filters{margin-left:auto;gap:clamp(16px,2vw,32px);margin-right:12px}
+.filters button{color:var(--soft);font-size:14px;padding:10px 0;position:relative}
+.filters button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.filters button[aria-pressed=true]:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:2px;background:var(--accent)}
+.filters button:hover,.topics a:hover{color:var(--accent)}
+.authors{overflow-wrap:anywhere;text-wrap:pretty}
+.authors strong{font-weight:600;color:var(--ink);white-space:nowrap}
+.translation{display:block;color:var(--soft);font:italic 18px/1.4 var(--serif);margin-top:6px}
+.topics section{display:flex;flex-direction:column;align-items:flex-start}
+.topics a{display:inline-flex;align-items:center;font-size:14px;font-weight:500;gap:8px;padding:15px 0 6px;margin-top:auto}
+.topics a .icon{width:16px;height:16px}
+.topics a:hover .icon{transform:translateX(3px)}
+.papers[data-layout=tiles] .tools{gap:14px;row-gap:0}
+.section-head .switch{flex-shrink:0;gap:0;border:1px solid var(--rule);padding:3px;border-radius:7px}
+.switch button{justify-content:center;border-radius:4px;width:38px;height:32px;color:var(--soft)}
+.switch button[aria-pressed=true]{color:white;background:var(--ink)}
+.switch .icon{width:17px;height:17px}
+article{padding:32px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:20.5% 1fr;align-items:start;gap:3.2%;scroll-margin-top:10px}
+.thumbnail{width:100%;height:auto;display:block;border-radius:5px;aspect-ratio:360/224;object-fit:cover}
+.entry{min-width:0}
+.meta{font-size:13px;color:var(--soft);gap:12px;flex-wrap:wrap;font-variant-numeric:tabular-nums;line-height:1.35}
+.meta>span+span:before{content:"";display:inline-block;vertical-align:middle;width:3px;height:3px;background:#929da6;margin-right:12px;border-radius:50%}
+.topic{font-weight:600;color:var(--accent);letter-spacing:.04em}
+.venue{letter-spacing:.01em}
+h3{font:600 clamp(23px,1.94vw,27px)/1.2 var(--serif);letter-spacing:-.019em;text-wrap:pretty}
+article h3{margin:9px 0 6px;text-wrap:balance}
+.authors{font-size:14px;font-weight:400;color:var(--soft);line-height:1.57}
+.summary{margin:12px 0 8px;color:var(--body);font-size:16px;line-height:1.78;text-wrap:pretty}
+.tools{gap:22px;font-size:14px;line-height:1.35;font-weight:500;flex-wrap:wrap;row-gap:0}
+.tools button,.tools a{gap:6px;min-height:36px}
+.tools a{color:var(--soft)}
+.tools button{font-weight:600}
+.tools button[aria-expanded=true]{color:var(--accent)}
+.tools button[aria-expanded=true] .icon,.close .icon,#toggle[aria-expanded=true] .icon{transform:rotate(45deg)}
+.tools a .icon{width:14px;height:14px}
+.guide{max-width:48em;font-size:16px;color:var(--body);line-height:1.9;padding-left:22px;margin:16px 0 9px;border-left:2px solid #c05936}
+.guide p+p{margin-top:12px}
+.papers[data-layout=tiles]{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;border-top:1px solid var(--rule)}
+.papers[data-layout=tiles] article{display:block;border:0}
+.papers[data-layout=tiles] .thumbnail{margin-bottom:22px}
+.papers[data-layout=tiles] h3{font-size:25px}
+.papers[data-layout=tiles] .meta{gap:7px;row-gap:4px;align-self:start}
+.papers[data-layout=tiles] .venue{width:100%}
+.papers[data-layout=tiles] .meta .venue:before{display:none}
+.papers[data-layout=tiles] .meta>span+span:before{margin-right:7px}
+.papers[data-layout=tiles] .guide{font-size:15px;padding-left:14px}
+#research{margin-top:30px;padding-bottom:74px}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+.topics section{border-top:1px solid var(--rule);padding-top:22px}
+.number{font:italic 19px/1.2 var(--serif);color:var(--accent)}
+.topics h3{font-size:25px;margin:12px 0 13px;letter-spacing:0}
+.topics p,dialog p{font-size:16px;line-height:1.9;color:var(--body)}
+#cv,#teaching{padding-bottom:46px}
+.cv-columns{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
+.cv-columns section{border-top:1px solid var(--rule);padding-top:22px}
+.cv-columns h3{font-size:25px;letter-spacing:0}
+.cv-columns ol{list-style:none;margin:21px 0 0;padding:0}
+.cv-columns li{position:relative;padding:0 0 23px 21px;break-inside:avoid}
+.cv-columns li:not(:last-child):after{content:"";position:absolute;top:13px;bottom:-5px;left:3px;border-left:1px solid var(--rule)}
+.cv-columns li:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.period{display:block;font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+.cv-columns h4{font:600 17px/1.45 var(--sans);margin:4px 0 3px;text-wrap:balance}
+.cv-columns p{color:var(--body);line-height:1.6;text-wrap:pretty}
+.courses{display:grid;grid-template-columns:20% 1fr;align-items:baseline;border-top:1px solid var(--rule);padding:20px 0}
+.courses h3{font:600 15px/1.65 var(--sans);letter-spacing:.025em;color:var(--accent)}
+.courses ul{margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 32px;list-style:none;font-size:17px;color:var(--body)}
+.courses li{position:relative}
+.courses li+li:before{content:"";position:absolute;left:-17px;top:calc(50% - 2px);background:#929da6;width:4px;height:4px;border-radius:50%}
+footer{justify-content:space-between;padding:30px 0 38px;border-top:1px solid #abb6bb}
+footer .brand{font-size:21px;gap:7px}
+footer .plain{font-size:14px}
+footer .icon{transform:rotate(180deg)}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:8px;width:min(90vw,930px);max-height:90dvh;padding:20px 44px 38px;isolation:isolate}
+dialog::backdrop{background:rgba(12,28,43,.68)}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;z-index:1}
+.close .icon{width:24px;height:24px}
+dialog .hole{max-height:52vh;object-fit:contain}
+dialog h2,html[lang=en] dialog h2{font-size:25px;display:flex;align-items:center;gap:18px;margin:16px 0 12px}
+dialog i{color:var(--accent);font-size:22px}
+@media(hover:hover){
+  nav a:hover,.language button:hover,.plain:hover,.figure:hover .figlabel,.tools a:hover,.tools button:hover,h3 a:hover{color:var(--accent)}
+  .primary:hover{background:#214768}
+  .primary:hover .icon{transform:translateY(3px)}
+  .plain:hover .icon{transform:translateX(3px)}
+  .tools a:hover .icon{transform:translate(2px,-2px)}
+  .switch button[aria-pressed=false]:hover{background:#e8ebe9}
+}
+@media(max-width:1150px){
+  .shell{width:88%}
+  .hero{grid-template-columns:44% 56%}
+  .figure{width:109%;margin-left:-3%}
+  .bio{max-width:22em}
+  .figlabel{bottom:-5%}
+  .language{padding-left:22px;margin-left:26px}
+  .actions{gap:26px}
+  html[lang=en] h1{font-size:5.7vw}
+}
+@media(min-width:761px) and (max-width:1150px){
+  .section-head .filters{gap:18px;margin-right:5px}
+  .section-head .filters button{font-size:13px}
+  .section-head>div{gap:12px}
+  .notice{padding-left:12px}
+  .papers[data-layout=tiles]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:761px) and (max-width:1150px){
+  html[lang=en] #papers .section-head{flex-wrap:wrap;row-gap:4px;padding:22px 0 12px}
+  html[lang=en] .section-head .filters{order:3;flex-basis:100%;gap:30px}
+}
+@media(max-width:940px){
+  :root{--head:72px}
+  .shell{width:90%}
+  nav{gap:clamp(12px,2vw,19px);font-size:14px}
+  .language{padding-left:17px;margin-left:19px}
+  .brand{font-size:23px;gap:7px}
+  .brand img{width:38px;height:38px}
+  .hero{grid-template-columns:46% 54%;min-height:385px}
+  .figure{width:112%;margin-left:-5%}
+  .eyebrow{font-size:11px;gap:10px;letter-spacing:.13em}
+  .eyebrow:before{width:24px}
+  h1{font-size:61px;margin:17px 0 14px}
+  .bio{max-width:95%;line-height:1.8}
+  .bio[lang=en]{font-size:16px;line-height:1.65}
+  .appointment{font-size:15px;margin:0 0 14px}
+  .contact{font-size:15px;column-gap:13px}
+  .orcid:before{margin-right:13px}
+  .actions{font-size:14px;gap:20px;margin-top:16px}
+  .primary{padding:0 16px;gap:10px}
+  .section-head{min-height:92px}
+  .meta{font-size:12px}
+  .topics,.papers[data-layout=tiles]{gap:3%}
+  .papers[data-layout=tiles] .tools{gap:13px}
+  .papers[data-layout=tiles] h3{font-size:23px}
+  .topics p,.summary{font-size:15px}
+}
+@media(max-width:760px){
+  :root{--head:65px}
+  .shell{width:89%}
+  .language{margin-left:auto;padding-left:0;gap:2px;font-size:13px}
+  .language:before,.language .icon{display:none}
+  .brand{font-size:22px}
+  .brand img{width:34px;height:34px}
+  .mobile{display:grid;place-items:center;width:38px;height:44px;margin:0 -8px 0 10px}
+  .mobile .icon{width:22px;height:22px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:0 5.5% 16px;justify-content:space-between}
+  nav.expanded{display:flex;gap:8px}
+  .hero{display:block;padding:0 0 46px}
+  .intro{padding:43px 0 10px}
+  h1{font-size:clamp(54px,12vw,68px);margin:16px 0 13px}
+  html[lang=en] h1{font-size:clamp(41px,12.2vw,65px)}
+  .bio{max-width:29em}
+  .eyebrow{font-size:10.5px;letter-spacing:.145em}
+  .actions{gap:27px}
+  .primary{min-height:44px;padding:0 18px;gap:12px}
+  .figure{width:min(111%,560px);margin:10px 0 0;left:50%;transform:translateX(-50%)}
+  .figlabel{right:5%;bottom:-6%;font-size:11px;gap:7px}
+  .section-head{min-height:102px;gap:5px}
+  .section-head>div:first-child{display:block}
+  h2,html[lang=en] h2{font-size:30px}
+  .notice{font-size:13px;padding-left:11px}
+  #papers .section-head{flex-wrap:wrap;padding:21px 0 10px;row-gap:9px}
+  #papers .section-head>div:first-child{display:flex;gap:12px}
+  #papers .filters{flex-basis:100%;order:3;gap:clamp(10px,4vw,25px);margin:0;flex-wrap:wrap;row-gap:2px}
+  .filters button{font-size:14px;padding:8px 0}
+  .filters button[aria-pressed=true]:after{bottom:2px}
+  .topics section{display:block}
+  .topics a{padding:10px 0 0}
+  .tools{gap:17px;row-gap:0}
+  article h3{text-wrap:pretty;overflow-wrap:anywhere}
+  .meta{overflow-wrap:anywhere}
+  .switch button{width:35px}
+  article{padding:24px 0;display:block}
+  .thumbnail{width:99px;float:right;margin:0 0 10px 18px}
+  .meta{gap:7px;row-gap:4px}
+  .meta>span+span:before{margin-right:7px}
+  .meta .venue:before{display:none}
+  .venue{width:100%}
+  article h3{font-size:23px;margin:12px 0 8px}
+  .authors{clear:both;font-size:13px}
+  .tools button,.tools a{min-height:40px}
+  .papers[data-layout=tiles],.topics{grid-template-columns:1fr;gap:0}
+  .papers[data-layout=tiles] .thumbnail{float:none;width:100%;max-height:260px;margin:0 0 18px}
+  .papers[data-layout=tiles] .tools{gap:24px}
+  .papers[data-layout=tiles] article+article{border-top:1px solid var(--rule)}
+  #research{margin-top:12px;padding-bottom:20px}
+  #research .section-head,#cv .section-head,#teaching .section-head{min-height:84px}
+  #cv,#teaching{padding-bottom:20px}
+  .cv-columns{grid-template-columns:1fr;row-gap:6px}
+  .cv-columns h3{font-size:22px}
+  .cv-columns ol{margin-top:16px}
+  .cv-columns p{font-size:15px}
+  .courses{display:block;padding:17px 0 20px}
+  .courses h3{font-size:14px;margin-bottom:7px}
+  .courses ul{font-size:16px}
+  html[lang=en] .courses ul{display:grid;gap:4px}
+  html[lang=en] .courses li:before{display:none}
+  .topics section{padding:21px 0 24px}
+  .topics h3{display:inline-block;margin:0 0 10px 14px;font-size:22px}
+  footer{padding:18px 0 24px}
+  footer .brand{font-size:18px}
+  footer .brand img{width:29px;height:29px}
+  dialog{padding:32px 20px 22px}
+  dialog h2,html[lang=en] dialog h2{font-size:21px;gap:12px}
+  dialog i{font-size:18px;white-space:nowrap}
+  dialog p{font-size:15px}
+}
+@media(max-width:600px){
+  html[lang=en] #papers .filters{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;justify-items:start}
+  html[lang=en] .filters button{font-size:13px}
+  html[lang=en] .section-head .notice{display:none}
+}
+@media(max-width:380px){
+  nav{font-size:13px}
+  .contact{font-size:14px;column-gap:10px}
+  .orcid{font-size:13px}
+  .orcid:before{margin-right:10px}
+  .courses ul{column-gap:24px}
+  .courses li+li:before{left:-14px}
+  .brand{font-size:19px;gap:5px}
+  .brand img{width:30px;height:30px}
+  .mobile{margin-left:3px}
+  .actions{font-size:13px;gap:15px}
+  .primary{padding:0 13px;gap:7px}
+  .filters button{font-size:13px}
+  html[lang=en] .filters button{font-size:12px}
+  .tools,.papers[data-layout=tiles] .tools{column-gap:12px;font-size:13px}
+  .thumbnail{width:80px}
+  .switch button{width:31px}
+  html[lang=en] h2{font-size:26px}
+}
+@media (max-width:940px){
+  html[lang=en] .actions{white-space:nowrap;font-size:14px}
+}
+@media (max-width:370px) {
+  html[lang=en] .actions{font-size:13px;gap:15px}
+  html[lang=en] .primary{padding:0 12px}
+  html[lang=en] .plain{gap:5px}
+}
+@media (max-width:340px) {
+  .brand{font-size:17px;gap:4px}
+  .language{gap:0}
+  html[lang=en] .plain .icon{display:none}
+  .intro{padding-top:35px}
+}
+@media (min-width:761px) {
+  .papers[data-layout=tiles]{column-gap:3%;row-gap:0}
+  .papers[data-layout=tiles] article,.papers[data-layout=tiles] .entry{display:grid;grid-template-rows:subgrid;gap:0;grid-row:span 7}
+  .papers[data-layout=tiles] article{grid-template-columns:minmax(0,1fr)}
+  .papers[data-layout=tiles] .entry{grid-row:span 6;grid-template-columns:100%}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  header,footer,.switch,.filters,.topics a,.tools button,.actions,.figlabel .icon{display:none}
+  .shell{width:100%}
+  .hero{min-height:0}
+  .papers[data-layout=tiles]{display:block}
+  article,.topics,section.hero,#teaching{break-inside:avoid}
+  .thumbnail,.papers[data-layout=tiles] .thumbnail{width:140px;float:right;margin-left:18px}
+}
+
+.course .shell{max-width:1120px}
+.course a:hover{color:var(--accent)}
+.to-teaching,.more a{display:inline-flex;gap:9px;align-items:center;font-weight:500;min-height:44px;font-size:15px}
+.masthead .to-teaching{margin-left:auto}
+.course .to-teaching .icon{transform:rotate(180deg);color:var(--accent)}
+.to-teaching:hover .icon{transform:translateX(-3px) rotate(180deg)}
+.to-teaching .brief{display:none}
+.lead,.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 30%;column-gap:7%}
+.lead{align-items:center;padding:clamp(38px,4.3vw,65px) 0 42px;border-bottom:1px solid #a5b1b6}
+.course h1,html[lang=en] .course h1{font-size:clamp(38px,4.15vw,61px);line-height:1.08;margin:17px 0 20px;letter-spacing:-.036em;text-wrap:balance}
+html[lang=zh-CN] .course h1{letter-spacing:.025em;font-size:clamp(35px,3.65vw,51px);line-height:1.25}
+.facts,.books,.course ol{list-style:none;padding:0;margin:0}
+.facts{font-size:15px;display:flex;flex-wrap:wrap;gap:6px 0;font-weight:500;color:var(--body)}
+.facts li+li:before{content:'·';color:var(--accent);margin:0 12px;font-weight:bold}
+.overview{margin-top:21px;line-height:1.72;font-size:clamp(16px,1.32vw,18px);color:var(--body);text-wrap:pretty}
+html[lang=zh-CN] .overview{line-height:1.95;letter-spacing:.02em}
+.course figure{margin:10px auto 0;width:100%;max-width:350px}
+.course figure svg{width:100%;display:block;font-family:var(--serif)}
+.course figure .copper{fill:#f1d5c6;stroke:var(--accent)}
+.course figure .navy{fill:#dce6e9;stroke:#26496a}
+.course figure .curve{stroke:var(--accent);stroke-width:2.5}
+.course figcaption{text-align:center;color:var(--soft);font-size:13px;line-height:1.48;margin:12px auto 0;text-wrap:balance}
+.body-grid{padding:34px 0 45px;align-items:start}
+.body-grid aside{grid-column:2;grid-row:1}
+.body-grid aside section+section{margin-top:31px;border-top:1px solid var(--rule);padding-top:22px}
+#outline{grid-column:1;grid-row:1}
+.course h2,html[lang=en] .course h2{font-size:clamp(27px,2.6vw,35px);margin:0 0 21px}
+.course aside h2,html[lang=en] .course aside h2{font-size:clamp(22px,2vw,26px);margin:4px 0 13px}
+.course aside p,.lesson p{color:var(--body);font-size:15.5px;line-height:1.63;text-wrap:pretty}
+.course aside p{font-size:15px}
+.books li+li{margin-top:20px}
+.books cite{display:block;font:italic 19px/1.3 var(--serif);margin-bottom:5px;text-wrap:pretty}
+.books p{color:var(--soft);font-size:14px;line-height:1.55}
+#outline li{display:grid;grid-template-columns:minmax(max-content,17%) 1fr;gap:16px;padding:19px 0 20px;border-top:1px solid var(--rule);align-items:baseline}
+.week{color:var(--accent);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lesson h3{font-size:clamp(21px,1.75vw,24px);line-height:1.27;letter-spacing:-.019em;margin-bottom:5px;text-wrap:pretty}
+html[lang=zh-CN] .lesson h3{font-size:20px;letter-spacing:.018em}
+.chapter{display:inline-block;margin-left:13px;white-space:nowrap;color:var(--soft);font:500 13px/1.5 var(--sans);letter-spacing:0;vertical-align:2px}
+.more{border-top:1px solid #abb6bb;display:flex;align-items:center;flex-wrap:wrap;gap:12px 37px;padding:24px 0}
+.course .more h2,html[lang=en] .course .more h2{font-size:24px;margin:0 auto 0 0}
+.more .icon{color:var(--accent);width:16px}
+.more a:hover .icon{transform:translateX(3px)}
+.course footer .plain .icon{transform:rotate(-90deg)}
+@media(max-width:980px){
+  .lead,.body-grid{column-gap:5%;grid-template-columns:minmax(0,1fr) 31%}
+  .facts{font-size:14px}
+  .facts li+li:before{margin:0 9px}
+  .lesson p{font-size:15px}
+  #outline li{gap:12px}
+}
+@media(max-width:760px){
+  .course .language{margin-left:18px}
+  .to-teaching,.more a{font-size:14px}
+  .lead,.body-grid{display:flex;align-items:stretch;flex-direction:column}
+  .lead{padding:33px 0 25px}
+  .course h1,html[lang=en] .course h1{font-size:clamp(34px,8vw,44px);line-height:1.1;margin:13px 0 16px}
+  html[lang=zh-CN] .course h1{font-size:clamp(29px,7.9vw,36px);line-height:1.3}
+  .overview{margin-top:17px;font-size:16px;line-height:1.68}
+  .course figure{max-width:270px;margin-top:20px}
+  .course figcaption{font-size:12.5px;margin-top:7px}
+  .body-grid{padding:23px 0 30px;gap:24px}
+  .body-grid aside{display:contents}
+  .body-grid .reading{order:2;margin:0}
+  .body-grid aside section+section{margin:0;padding-top:20px}
+  .course aside h2,html[lang=en] .course aside h2{margin:0 0 8px;font-size:23px}
+  #outline h2,html[lang=en] #outline h2{font-size:26px;margin:0 0 14px}
+  #outline li{grid-template-columns:20% 1fr;gap:12px;padding:16px 0}
+  .lesson h3,html[lang=zh-CN] .lesson h3{font-size:19px;line-height:1.32}
+  .chapter{font-size:12px;vertical-align:1px;margin-left:8px}
+  .week{font-size:13px;white-space:normal}
+  .books{margin-top:16px}
+  .more{padding:21px 0;gap:2px 24px}
+  .course .more h2,html[lang=en] .course .more h2{width:100%;font-size:23px;margin-bottom:5px}
+}
+@media(max-width:530px){
+  header .to-teaching .brief{display:inline}
+  header .to-teaching .full{display:none}
+  header .to-teaching{gap:5px;font-size:13px}
+  .course .language{margin-left:12px}
+  .facts{display:grid;grid-template-columns:max-content 1fr;gap:2px 23px;font-size:14px}
+  .facts li+li:before{display:none}
+  html[lang=zh-CN] .facts{display:flex;gap:6px 17px}
+  #outline li{display:block}
+  .week{margin-bottom:4px;letter-spacing:.02em}
+  .more{display:block}
+  .more a{display:flex;justify-content:space-between}
+}
+@media(max-width:398px){
+  .masthead .brand{font-size:18px;gap:5px}
+  .masthead .brand img{width:29px;height:29px}
+  .course .language{margin-left:9px;gap:0}
+  .course .masthead .to-teaching .icon{width:15px}
+}
+@media(max-width:353px){
+  .masthead .brand{font-size:17px}
+  .masthead .brand img{display:none}
+  .course footer .to-teaching,.course footer .plain{font-size:13px;gap:5px}
+}
+@media print{
+  .course .more,.course header,.course footer,.skip{display:none}
+  .course .shell{width:100%}
+  .lead{padding:5pt 0 12pt;break-inside:avoid;display:grid}
+  .course h1,html[lang=en] .course h1{font-size:23pt;margin:8pt 0}
+  .body-grid{display:flex;flex-direction:column;align-items:stretch;padding:10pt 0;gap:14pt}
+  .body-grid aside{display:contents}
+  .reading{order:2}
+  .course h2,#outline h2,html[lang=en] #outline h2{font-size:16pt;margin-bottom:5pt;break-after:avoid}
+  .course .lesson h3,html[lang=zh-CN] .lesson h3{font-size:12pt}
+  .course p,.course aside p,.facts,.lesson p{font-size:10pt;line-height:1.35}
+  #outline li{padding:7pt 0;break-inside:avoid;display:grid;grid-template-columns:18% 1fr}
+  .books li{break-inside:avoid}
+}
+
+.custom-facts li:first-child{flex-basis:100%}
+.custom-facts li:nth-child(2):before{display:none}
+@media(max-width:530px){
+  .facts.custom-facts{display:flex;gap:3px 15px}
+}
+@media(min-width:761px) and (max-width:1090px){
+  .more{column-gap:26px}
+  .course .more h2{flex-basis:100%}
+}
+</style>
+</head>
+<body id="top" class="course">
+<a class="skip" href="#outline"><span lang="zh-CN">跳至教学进度</span><span lang="en">Skip to weekly schedule</span></a>
+<header><div class="shell masthead"><a href="index.html#home" class="brand" data-local><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMyIDI0IDI0KSIgc3Ryb2tlPSIjMTMyYjQzIj4KICAgIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjE1LjUiIHN0cm9rZS13aWR0aD0iMS43NSIvPgogICAgPGVsbGlwc2UgY3g9IjI0IiBjeT0iMjQiIHJ4PSIyNSIgcnk9IjYuNCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Ik05IDI1LjdhMTUuNCAxNS40IDAgMCAwIDMwIDBRMjQgMzUuOCA5IDI1LjdaIiBmaWxsPSIjMTMyYjQzIi8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjMxLjgiIGN5PSIxMC41IiByPSI0LjEiIGZpbGw9IiNiZjUwMmMiIHN0cm9rZT0iI2ZhZjlmNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPC9zdmc+Cg==" alt="" width="44" height="44">Xuefeng Feng</a><a class="to-teaching" href="index.html#teaching" data-local><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span class="full"><span lang="zh-CN">返回教学经历</span><span lang="en">Back to teaching</span></span><span class="brief"><span lang="zh-CN">教学</span><span lang="en">Teaching</span></span></a><div class="language">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <button data-lang="zh-CN" aria-label="中文" aria-pressed="false">中</button><span>/</span>
+      <button data-lang="en" aria-label="English" aria-pressed="true">EN</button>
+    </div></div></header>
+<main class="shell">
+  <div class="lead">
+    <div class="course-summary">
+      <p class="eyebrow"><span lang="zh-CN">课程大纲</span><span lang="en">Course syllabus</span></p>
+      <h1><span lang="zh-CN">引力波理论</span><span lang="en">Gravitational Wave Theory</span></h1>
+      <ul class="facts"><li><span lang="zh-CN">3 学分</span><span lang="en">3 credits</span></li><li><span lang="zh-CN">54 学时</span><span lang="en">54 class hours</span></li><li><span lang="zh-CN">18 周</span><span lang="en">18 weeks</span></li><li><span lang="zh-CN">中文授课</span><span lang="en">Taught in Chinese</span></li></ul>
+      <p class="overview"><span lang="zh-CN">两颗致密天体在相互绕转时如何产生引力波？波形又怎样随轨道演化而改变？我们从线性化广义相对论出发，研究引力波的产生和传播，再结合后牛顿近似、黑洞微扰理论和数值模拟，讨论怎样计算致密双星发出的引力波。</span><span lang="en">How do two compact objects in orbit generate gravitational waves, and how does the waveform change as the orbit evolves? We begin with wave generation and propagation in linearized gravity. We then study three approaches to computing waveforms from compact binaries using post-Newtonian theory, black hole perturbation theory and numerical relativity.</span></p>
+    </div>
+    <figure><svg viewBox="0 0 360 192" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M25 24 L25 173" /><path d="M25 96 L342 96" opacity=".5"/><path d="m336 92 6 4-6 4"/><text x="25" y="16" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">h(t)</text><text x="342" y="115" fill="currentColor" stroke="none" font-size="15" text-anchor="middle">t</text><path d="M26 79L26.6 78.99L27.2 78.98L27.8 78.97L28.4 78.97L29 78.96L29.6 78.95L30.2 78.94L30.8 78.93L31.4 78.92L32 78.91L32.6 78.91L33.2 78.9L33.8 78.89L34.4 78.88L35 78.87L35.6 78.86L36.2 78.85L36.8 78.84L37.4 78.84L38 78.83L38.6 78.82L39.2 78.81L39.8 78.8L40.4 78.79L41 78.78L41.6 78.77L42.2 78.76L42.8 78.75L43.4 78.75L44 78.74L44.6 78.73L45.2 78.72L45.8 78.71L46.4 78.7L47 78.69L47.6 78.68L48.2 78.67L48.8 78.66L49.4 78.65L50 78.64L50.6 78.63L51.2 78.62L51.8 78.62L52.4 78.61L53 78.6L53.6 78.59L54.2 78.58L54.8 78.57L55.4 78.56L56 78.55L56.6 78.54L57.2 78.53L57.8 78.52L58.4 78.51L59 78.5L59.6 78.49L60.2 78.48L60.8 78.47L61.4 78.46L62 78.45L62.6 78.44L63.2 78.43L63.8 78.42L64.4 78.41L65 78.4L65.6 78.39L66.2 78.38L66.8 78.37L67.4 78.36L68 78.35L68.6 78.34L69.2 78.33L69.8 78.32L70.4 78.31L71 78.3L71.6 78.29L72.2 78.28L72.8 78.27L73.4 78.26L74 78.25L74.6 78.24L75.2 78.22L75.8 78.21L76.4 78.2L77 78.19L77.6 78.18L78.2 78.17L78.8 78.16L79.4 78.15L80 78.14L80.6 78.13L81.2 78.12L81.8 78.11L82.4 78.1L83 78.08L83.6 78.07L84.2 78.06L84.8 78.05L85.4 78.04L86 78.03L86.6 78.02L87.2 78.01L87.8 78L88.4 77.98L89 77.97L89.6 77.96L90.2 77.95L90.8 77.94L91.4 77.93L92 77.92L92.6 77.9L93.2 77.89L93.8 77.88L94.4 77.87L95 77.86L95.6 77.85L96.2 77.83L96.8 77.82L97.4 77.81L98 77.8L98.6 77.79L99.2 77.77L99.8 77.76L100.4 77.75L101 77.74L101.6 77.73L102.2 77.71L102.8 77.7L103.4 77.69L104 77.68L104.6 77.67L105.2 77.65L105.8 77.64L106.4 77.63L107 77.62L107.6 77.6L108.2 77.59L108.8 77.58L109.4 77.56L110 77.55L110.6 77.54L111.2 77.53L111.8 77.51L112.4 77.5L113 77.49L113.6 77.47L114.2 77.46L114.8 77.45L115.4 77.44L116 77.42L116.6 77.41L117.2 77.4L117.8 77.38L118.4 77.37L119 77.36L119.6 77.34L120.2 77.33L120.8 77.32L121.4 77.3L122 77.29L122.6 77.27L123.2 77.26L123.8 77.25L124.4 77.23L125 77.22L125.6 77.21L126.2 77.19L126.8 77.18L127.4 77.16L128 77.15L128.6 77.13L129.2 77.12L129.8 77.11L130.4 77.09L131 77.08L131.6 77.06L132.2 77.05L132.8 77.03L133.4 77.02L134 77L134.6 76.99L135.2 76.97L135.8 76.96L136.4 76.94L137 76.93L137.6 76.91L138.2 76.9L138.8 76.88L139.4 76.87L140 76.85L140.6 76.84L141.2 76.82L141.8 76.81L142.4 76.79L143 76.78L143.6 76.76L144.2 76.74L144.8 76.73L145.4 76.71L146 76.7L146.6 76.68L147.2 76.67L147.8 76.65L148.4 76.63L149 76.62L149.6 76.6L150.2 76.58L150.8 76.57L151.4 76.55L152 76.53L152.6 76.52L153.2 76.5L153.8 76.48L154.4 76.47L155 76.45L155.6 76.43L156.2 76.42L156.8 76.4L157.4 76.38L158 76.36L158.6 76.35L159.2 76.33L159.8 76.31L160.4 76.29L161 76.28L161.6 76.26L162.2 76.24L162.8 76.22L163.4 76.2L164 76.19L164.6 76.17L165.2 76.15L165.8 76.13L166.4 76.11L167 76.09L167.6 76.07L168.2 76.06L168.8 76.04L169.4 76.02L170 76L170.6 75.98L171.2 75.96L171.8 75.94L172.4 75.92L173 75.9L173.6 75.88L174.2 75.86L174.8 75.84L175.4 75.82L176 75.8L176.6 75.78L177.2 75.76L177.8 75.74L178.4 75.72L179 75.7L179.6 75.68L180.2 75.66L180.8 75.64L181.4 75.62L182 75.6L182.6 75.58L183.2 75.56L183.8 75.53L184.4 75.51L185 75.49L185.6 75.47L186.2 75.45L186.8 75.43L187.4 75.4L188 75.38L188.6 75.36L189.2 75.34L189.8 75.31L190.4 75.29L191 75.27L191.6 75.25L192.2 75.22L192.8 75.2L193.4 75.18L194 75.15L194.6 75.13L195.2 75.11L195.8 75.08L196.4 75.06L197 75.03L197.6 75.01L198.2 74.99L198.8 74.96L199.4 74.94L200 74.91L200.6 74.89L201.2 74.86L201.8 74.84L202.4 74.81L203 74.79L203.6 74.76L204.2 74.73L204.8 74.71L205.4 74.68L206 74.66L206.6 74.63L207.2 74.6L207.8 74.58L208.4 74.55L209 74.52L209.6 74.49L210.2 74.47L210.8 74.44L211.4 74.41L212 74.38L212.6 74.35L213.2 74.33L213.8 74.3L214.4 74.27L215 74.24L215.6 74.21L216.2 74.18L216.8 74.15L217.4 74.12L218 74.09L218.6 74.06L219.2 74.03L219.8 74L220.4 73.97L221 73.94L221.6 73.91L222.2 73.88L222.8 73.84L223.4 73.81L224 73.78L224.6 73.75L225.2 73.72L225.8 73.68L226.4 73.65L227 73.62L227.6 73.58L228.2 73.55L228.8 73.51L229.4 73.48L230 73.45L230.6 73.41L231.2 73.37L231.8 73.34L232.4 73.3L233 73.27L233.6 73.23L234.2 73.19L234.8 73.16L235.4 73.12L236 73.08L236.6 73.05L237.2 73.01L237.8 72.97L238.4 72.93L239 72.89L239.6 72.85L240.2 72.81L240.8 72.77L241.4 72.73L242 72.69L242.6 72.65L243.2 72.61L243.8 72.56L244.4 72.52L245 72.48L245.6 72.44L246.2 72.39L246.8 72.35L247.4 72.3L248 72.26L248.6 72.22L249.2 72.17L249.8 72.12L250.4 72.08L251 72.03L251.6 71.98L252.2 71.93L252.8 71.89L253.4 71.84L254 71.79L254.6 71.74L255.2 71.69L255.8 71.64L256.4 71.59L257 71.53L257.6 71.48L258.2 71.43L258.8 71.37L259.4 71.32L260 71.26L260.6 71.21L261.2 71.15L261.8 71.1L262.4 71.04L263 70.98L263.6 70.92L264.2 70.86L264.8 70.8L265.4 70.74L266 70.68L266.6 70.62L267.2 70.55L267.8 70.49L268.4 70.43L269 70.36L269.6 70.29L270.2 70.23L270.8 70.16L271.4 70.09L272 70.02L272.6 69.95L273.2 69.88L273.8 69.8L274.4 69.73L275 69.65L275.6 69.58L276.2 69.5L276.8 69.42L277.4 69.34L278 69.26L278.6 69.18L279.2 69.09L279.8 69.01L280.4 68.92L281 68.84L281.6 68.75L282.2 68.66L282.8 68.56L283.4 68.47L284 68.38L284.6 68.28L285.2 68.18L285.8 68.08L286.4 67.98L287 67.87L287.6 67.77L288.2 67.66L288.8 67.55L289.4 67.44L290 67.32L290.6 67.21L291.2 67.09L291.8 66.97L292.4 66.84L293 66.72L293.6 66.59L294.2 66.45L294.8 66.32L295.4 66.18L296 66.04L296.6 65.89L297.2 65.74L297.8 65.59L298.4 65.43L299 65.27L299.6 65.1L300.2 64.93L300.8 64.76L301.4 64.58L302 64.39L302.6 64.2L303.2 64L303.8 63.8L304.4 63.59L305 63.37L305.6 63.15L306.2 62.92L306.8 62.68L307.4 62.43L308 62.17L308.6 61.9L309.2 61.62L309.8 61.33L310.4 61.02L311 60.7L311.6 60.37L312.2 60.02L312.8 59.65L313.4 59.26L314 58.85L314.6 58.41L315.2 57.95L315.8 57.46L316.4 56.94L317 56.38L317.6 55.77L318.2 55.12L318.8 54.41L319.4 53.63L320 52.77L320.6 51.82L321.2 50.76L321.8 49.55L322.4 48.17L323 46.54L323.6 44.6L324.2 42.21L324.8 39.13L325.4 34.9L326 28.4M26 113L26.6 113.01L27.2 113.02L27.8 113.03L28.4 113.03L29 113.04L29.6 113.05L30.2 113.06L30.8 113.07L31.4 113.08L32 113.09L32.6 113.09L33.2 113.1L33.8 113.11L34.4 113.12L35 113.13L35.6 113.14L36.2 113.15L36.8 113.16L37.4 113.16L38 113.17L38.6 113.18L39.2 113.19L39.8 113.2L40.4 113.21L41 113.22L41.6 113.23L42.2 113.24L42.8 113.25L43.4 113.25L44 113.26L44.6 113.27L45.2 113.28L45.8 113.29L46.4 113.3L47 113.31L47.6 113.32L48.2 113.33L48.8 113.34L49.4 113.35L50 113.36L50.6 113.37L51.2 113.38L51.8 113.38L52.4 113.39L53 113.4L53.6 113.41L54.2 113.42L54.8 113.43L55.4 113.44L56 113.45L56.6 113.46L57.2 113.47L57.8 113.48L58.4 113.49L59 113.5L59.6 113.51L60.2 113.52L60.8 113.53L61.4 113.54L62 113.55L62.6 113.56L63.2 113.57L63.8 113.58L64.4 113.59L65 113.6L65.6 113.61L66.2 113.62L66.8 113.63L67.4 113.64L68 113.65L68.6 113.66L69.2 113.67L69.8 113.68L70.4 113.69L71 113.7L71.6 113.71L72.2 113.72L72.8 113.73L73.4 113.74L74 113.75L74.6 113.76L75.2 113.78L75.8 113.79L76.4 113.8L77 113.81L77.6 113.82L78.2 113.83L78.8 113.84L79.4 113.85L80 113.86L80.6 113.87L81.2 113.88L81.8 113.89L82.4 113.9L83 113.92L83.6 113.93L84.2 113.94L84.8 113.95L85.4 113.96L86 113.97L86.6 113.98L87.2 113.99L87.8 114L88.4 114.02L89 114.03L89.6 114.04L90.2 114.05L90.8 114.06L91.4 114.07L92 114.08L92.6 114.1L93.2 114.11L93.8 114.12L94.4 114.13L95 114.14L95.6 114.15L96.2 114.17L96.8 114.18L97.4 114.19L98 114.2L98.6 114.21L99.2 114.23L99.8 114.24L100.4 114.25L101 114.26L101.6 114.27L102.2 114.29L102.8 114.3L103.4 114.31L104 114.32L104.6 114.33L105.2 114.35L105.8 114.36L106.4 114.37L107 114.38L107.6 114.4L108.2 114.41L108.8 114.42L109.4 114.44L110 114.45L110.6 114.46L111.2 114.47L111.8 114.49L112.4 114.5L113 114.51L113.6 114.53L114.2 114.54L114.8 114.55L115.4 114.56L116 114.58L116.6 114.59L117.2 114.6L117.8 114.62L118.4 114.63L119 114.64L119.6 114.66L120.2 114.67L120.8 114.68L121.4 114.7L122 114.71L122.6 114.73L123.2 114.74L123.8 114.75L124.4 114.77L125 114.78L125.6 114.79L126.2 114.81L126.8 114.82L127.4 114.84L128 114.85L128.6 114.87L129.2 114.88L129.8 114.89L130.4 114.91L131 114.92L131.6 114.94L132.2 114.95L132.8 114.97L133.4 114.98L134 115L134.6 115.01L135.2 115.03L135.8 115.04L136.4 115.06L137 115.07L137.6 115.09L138.2 115.1L138.8 115.12L139.4 115.13L140 115.15L140.6 115.16L141.2 115.18L141.8 115.19L142.4 115.21L143 115.22L143.6 115.24L144.2 115.26L144.8 115.27L145.4 115.29L146 115.3L146.6 115.32L147.2 115.33L147.8 115.35L148.4 115.37L149 115.38L149.6 115.4L150.2 115.42L150.8 115.43L151.4 115.45L152 115.47L152.6 115.48L153.2 115.5L153.8 115.52L154.4 115.53L155 115.55L155.6 115.57L156.2 115.58L156.8 115.6L157.4 115.62L158 115.64L158.6 115.65L159.2 115.67L159.8 115.69L160.4 115.71L161 115.72L161.6 115.74L162.2 115.76L162.8 115.78L163.4 115.8L164 115.81L164.6 115.83L165.2 115.85L165.8 115.87L166.4 115.89L167 115.91L167.6 115.93L168.2 115.94L168.8 115.96L169.4 115.98L170 116L170.6 116.02L171.2 116.04L171.8 116.06L172.4 116.08L173 116.1L173.6 116.12L174.2 116.14L174.8 116.16L175.4 116.18L176 116.2L176.6 116.22L177.2 116.24L177.8 116.26L178.4 116.28L179 116.3L179.6 116.32L180.2 116.34L180.8 116.36L181.4 116.38L182 116.4L182.6 116.42L183.2 116.44L183.8 116.47L184.4 116.49L185 116.51L185.6 116.53L186.2 116.55L186.8 116.57L187.4 116.6L188 116.62L188.6 116.64L189.2 116.66L189.8 116.69L190.4 116.71L191 116.73L191.6 116.75L192.2 116.78L192.8 116.8L193.4 116.82L194 116.85L194.6 116.87L195.2 116.89L195.8 116.92L196.4 116.94L197 116.97L197.6 116.99L198.2 117.01L198.8 117.04L199.4 117.06L200 117.09L200.6 117.11L201.2 117.14L201.8 117.16L202.4 117.19L203 117.21L203.6 117.24L204.2 117.27L204.8 117.29L205.4 117.32L206 117.34L206.6 117.37L207.2 117.4L207.8 117.42L208.4 117.45L209 117.48L209.6 117.51L210.2 117.53L210.8 117.56L211.4 117.59L212 117.62L212.6 117.65L213.2 117.67L213.8 117.7L214.4 117.73L215 117.76L215.6 117.79L216.2 117.82L216.8 117.85L217.4 117.88L218 117.91L218.6 117.94L219.2 117.97L219.8 118L220.4 118.03L221 118.06L221.6 118.09L222.2 118.12L222.8 118.16L223.4 118.19L224 118.22L224.6 118.25L225.2 118.28L225.8 118.32L226.4 118.35L227 118.38L227.6 118.42L228.2 118.45L228.8 118.49L229.4 118.52L230 118.55L230.6 118.59L231.2 118.63L231.8 118.66L232.4 118.7L233 118.73L233.6 118.77L234.2 118.81L234.8 118.84L235.4 118.88L236 118.92L236.6 118.95L237.2 118.99L237.8 119.03L238.4 119.07L239 119.11L239.6 119.15L240.2 119.19L240.8 119.23L241.4 119.27L242 119.31L242.6 119.35L243.2 119.39L243.8 119.44L244.4 119.48L245 119.52L245.6 119.56L246.2 119.61L246.8 119.65L247.4 119.7L248 119.74L248.6 119.78L249.2 119.83L249.8 119.88L250.4 119.92L251 119.97L251.6 120.02L252.2 120.07L252.8 120.11L253.4 120.16L254 120.21L254.6 120.26L255.2 120.31L255.8 120.36L256.4 120.41L257 120.47L257.6 120.52L258.2 120.57L258.8 120.63L259.4 120.68L260 120.74L260.6 120.79L261.2 120.85L261.8 120.9L262.4 120.96L263 121.02L263.6 121.08L264.2 121.14L264.8 121.2L265.4 121.26L266 121.32L266.6 121.38L267.2 121.45L267.8 121.51L268.4 121.57L269 121.64L269.6 121.71L270.2 121.77L270.8 121.84L271.4 121.91L272 121.98L272.6 122.05L273.2 122.12L273.8 122.2L274.4 122.27L275 122.35L275.6 122.42L276.2 122.5L276.8 122.58L277.4 122.66L278 122.74L278.6 122.82L279.2 122.91L279.8 122.99L280.4 123.08L281 123.16L281.6 123.25L282.2 123.34L282.8 123.44L283.4 123.53L284 123.62L284.6 123.72L285.2 123.82L285.8 123.92L286.4 124.02L287 124.13L287.6 124.23L288.2 124.34L288.8 124.45L289.4 124.56L290 124.68L290.6 124.79L291.2 124.91L291.8 125.03L292.4 125.16L293 125.28L293.6 125.41L294.2 125.55L294.8 125.68L295.4 125.82L296 125.96L296.6 126.11L297.2 126.26L297.8 126.41L298.4 126.57L299 126.73L299.6 126.9L300.2 127.07L300.8 127.24L301.4 127.42L302 127.61L302.6 127.8L303.2 128L303.8 128.2L304.4 128.41L305 128.63L305.6 128.85L306.2 129.08L306.8 129.32L307.4 129.57L308 129.83L308.6 130.1L309.2 130.38L309.8 130.67L310.4 130.98L311 131.3L311.6 131.63L312.2 131.98L312.8 132.35L313.4 132.74L314 133.15L314.6 133.59L315.2 134.05L315.8 134.54L316.4 135.06L317 135.62L317.6 136.23L318.2 136.88L318.8 137.59L319.4 138.37L320 139.23L320.6 140.18L321.2 141.24L321.8 142.45L322.4 143.83L323 145.46L323.6 147.4L324.2 149.79L324.8 152.87L325.4 157.1L326 163.6" stroke-dasharray="3 5" stroke="#b34624" opacity=".8"/><path d="M26 96L26.6 94.8L27.2 93.61L27.8 92.43L28.4 91.26L29 90.11L29.6 88.99L30.2 87.91L30.8 86.86L31.4 85.86L32 84.91L32.6 84.01L33.2 83.17L33.8 82.39L34.4 81.68L35 81.04L35.6 80.48L36.2 79.99L36.8 79.58L37.4 79.26L38 79.02L38.6 78.87L39.2 78.81L39.8 78.83L40.4 78.95L41 79.15L41.6 79.43L42.2 79.81L42.8 80.26L43.4 80.8L44 81.42L44.6 82.12L45.2 82.89L45.8 83.73L46.4 84.64L47 85.6L47.6 86.63L48.2 87.7L48.8 88.82L49.4 89.98L50 91.17L50.6 92.39L51.2 93.64L51.8 94.89L52.4 96.16L53 97.43L53.6 98.69L54.2 99.94L54.8 101.17L55.4 102.38L56 103.55L56.6 104.69L57.2 105.78L57.8 106.82L58.4 107.81L59 108.73L59.6 109.58L60.2 110.37L60.8 111.08L61.4 111.7L62 112.25L62.6 112.7L63.2 113.07L63.8 113.34L64.4 113.52L65 113.6L65.6 113.58L66.2 113.47L66.8 113.26L67.4 112.96L68 112.56L68.6 112.07L69.2 111.48L69.8 110.81L70.4 110.06L71 109.23L71.6 108.32L72.2 107.34L72.8 106.29L73.4 105.19L74 104.03L74.6 102.82L75.2 101.57L75.8 100.29L76.4 98.98L77 97.65L77.6 96.3L78.2 94.96L78.8 93.61L79.4 92.28L80 90.97L80.6 89.68L81.2 88.42L81.8 87.21L82.4 86.05L83 84.94L83.6 83.89L84.2 82.91L84.8 82L85.4 81.18L86 80.44L86.6 79.78L87.2 79.23L87.8 78.77L88.4 78.41L89 78.15L89.6 78L90.2 77.95L90.8 78.01L91.4 78.18L92 78.46L92.6 78.84L93.2 79.32L93.8 79.91L94.4 80.59L95 81.37L95.6 82.23L96.2 83.19L96.8 84.22L97.4 85.33L98 86.5L98.6 87.73L99.2 89.02L99.8 90.35L100.4 91.72L101 93.12L101.6 94.54L102.2 95.98L102.8 97.41L103.4 98.84L104 100.26L104.6 101.65L105.2 103.02L105.8 104.34L106.4 105.61L107 106.82L107.6 107.97L108.2 109.05L108.8 110.05L109.4 110.96L110 111.78L110.6 112.5L111.2 113.12L111.8 113.63L112.4 114.03L113 114.32L113.6 114.49L114.2 114.54L114.8 114.47L115.4 114.28L116 113.97L116.6 113.55L117.2 113.01L117.8 112.36L118.4 111.6L119 110.74L119.6 109.78L120.2 108.73L120.8 107.59L121.4 106.37L122 105.08L122.6 103.72L123.2 102.32L123.8 100.86L124.4 99.37L125 97.85L125.6 96.32L126.2 94.78L126.8 93.25L127.4 91.73L128 90.23L128.6 88.77L129.2 87.36L129.8 85.99L130.4 84.7L131 83.48L131.6 82.34L132.2 81.29L132.8 80.34L133.4 79.49L134 78.76L134.6 78.14L135.2 77.65L135.8 77.28L136.4 77.04L137 76.93L137.6 76.96L138.2 77.12L138.8 77.41L139.4 77.84L140 78.39L140.6 79.07L141.2 79.88L141.8 80.8L142.4 81.83L143 82.96L143.6 84.2L144.2 85.52L144.8 86.92L145.4 88.39L146 89.92L146.6 91.49L147.2 93.11L147.8 94.75L148.4 96.41L149 98.06L149.6 99.71L150.2 101.33L150.8 102.92L151.4 104.47L152 105.95L152.6 107.37L153.2 108.7L153.8 109.94L154.4 111.09L155 112.12L155.6 113.03L156.2 113.82L156.8 114.48L157.4 114.99L158 115.37L158.6 115.59L159.2 115.67L159.8 115.6L160.4 115.37L161 115L161.6 114.47L162.2 113.8L162.8 112.99L163.4 112.05L164 110.98L164.6 109.78L165.2 108.47L165.8 107.06L166.4 105.56L167 103.98L167.6 102.33L168.2 100.62L168.8 98.87L169.4 97.09L170 95.3L170.6 93.5L171.2 91.72L171.8 89.97L172.4 88.26L173 86.61L173.6 85.03L174.2 83.54L174.8 82.14L175.4 80.85L176 79.69L176.6 78.65L177.2 77.76L177.8 77.02L178.4 76.43L179 76.01L179.6 75.75L180.2 75.66L180.8 75.75L181.4 76.01L182 76.44L182.6 77.04L183.2 77.8L183.8 78.73L184.4 79.81L185 81.03L185.6 82.39L186.2 83.87L186.8 85.46L187.4 87.16L188 88.93L188.6 90.78L189.2 92.68L189.8 94.61L190.4 96.57L191 98.53L191.6 100.47L192.2 102.38L192.8 104.24L193.4 106.03L194 107.74L194.6 109.35L195.2 110.84L195.8 112.2L196.4 113.41L197 114.47L197.6 115.37L198.2 116.08L198.8 116.61L199.4 116.95L200 117.09L200.6 117.03L201.2 116.77L201.8 116.31L202.4 115.66L203 114.81L203.6 113.78L204.2 112.58L204.8 111.2L205.4 109.68L206 108.01L206.6 106.22L207.2 104.32L207.8 102.32L208.4 100.26L209 98.15L209.6 96L210.2 93.84L210.8 91.7L211.4 89.59L212 87.54L212.6 85.56L213.2 83.68L213.8 81.92L214.4 80.3L215 78.83L215.6 77.53L216.2 76.42L216.8 75.51L217.4 74.81L218 74.33L218.6 74.08L219.2 74.07L219.8 74.29L220.4 74.74L221 75.42L221.6 76.33L222.2 77.46L222.8 78.8L223.4 80.33L224 82.05L224.6 83.93L225.2 85.95L225.8 88.09L226.4 90.34L227 92.66L227.6 95.03L228.2 97.42L228.8 99.81L229.4 102.17L230 104.47L230.6 106.68L231.2 108.79L231.8 110.75L232.4 112.55L233 114.17L233.6 115.58L234.2 116.76L234.8 117.7L235.4 118.39L236 118.81L236.6 118.95L237.2 118.82L237.8 118.4L238.4 117.7L239 116.73L239.6 115.5L240.2 114.02L240.8 112.29L241.4 110.36L242 108.22L242.6 105.92L243.2 103.47L243.8 100.92L244.4 98.28L245 95.6L245.6 92.9L246.2 90.23L246.8 87.62L247.4 85.1L248 82.71L248.6 80.49L249.2 78.46L249.8 76.66L250.4 75.11L251 73.85L251.6 72.88L252.2 72.22L252.8 71.9L253.4 71.92L254 72.28L254.6 72.98L255.2 74.03L255.8 75.39L256.4 77.07L257 79.04L257.6 81.28L258.2 83.75L258.8 86.43L259.4 89.27L260 92.23L260.6 95.28L261.2 98.36L261.8 101.42L262.4 104.43L263 107.33L263.6 110.08L264.2 112.62L264.8 114.92L265.4 116.93L266 118.61L266.6 119.94L267.2 120.89L267.8 121.43L268.4 121.54L269 121.23L269.6 120.48L270.2 119.31L270.8 117.72L271.4 115.73L272 113.38L272.6 110.7L273.2 107.74L273.8 104.53L274.4 101.13L275 97.6L275.6 94.01L276.2 90.43L276.8 86.9L277.4 83.52L278 80.34L278.6 77.42L279.2 74.84L279.8 72.65L280.4 70.9L281 69.63L281.6 68.88L282.2 68.68L282.8 69.05L283.4 69.98L284 71.47L284.6 73.5L285.2 76.04L285.8 79.05L286.4 82.47L287 86.24L287.6 90.28L288.2 94.5L288.8 98.81L289.4 103.12L290 107.31L290.6 111.3L291.2 114.98L291.8 118.24L292.4 121L293 123.18L293.6 124.69L294.2 125.49L294.8 125.53L295.4 124.79L296 123.27L296.6 120.97L297.2 117.94L297.8 114.25L298.4 109.96L299 105.19L299.6 100.07L300.2 94.72L300.8 89.31L301.4 84L302 78.95L302.6 74.35L303.2 70.35L303.8 67.12L304.4 64.8L305 63.5L305.6 63.32L306.2 64.31L306.8 66.49L307.4 69.83L308 74.28L308.6 79.7L309.2 85.93L309.8 92.77L310.4 99.95L311 107.18L311.6 114.15L312.2 120.52L312.8 125.95L313.4 130.11L314 132.71L314.6 133.48L315.2 132.26L315.8 128.94L316.4 123.54L317 116.19L317.6 107.16L318.2 96.89L318.8 85.94L319.4 75.04L320 65.03L320.6 56.86L321.2 51.51L321.8 49.94L322.4 53.02L323 61.37L323.6 75.22L324.2 94.19L324.8 117.04L325.4 141.2L326 161.93" stroke-width="2.1"/></svg><figcaption><span lang="zh-CN">双星旋近时引力波的频率和振幅随时间增大。图为示意波形。</span><span lang="en">Schematic inspiral waveform showing the rise in frequency and amplitude over time.</span></figcaption></figure>
+  </div>
+  <div class="body-grid">
+    <aside>
+      <section><h2><span lang="zh-CN">理论基础</span><span lang="en">Theoretical foundation</span></h2><p><span lang="zh-CN">广义相对论</span><span lang="en">General relativity</span></p></section>
+      <section class="reading"><h2><span lang="zh-CN">参考书</span><span lang="en">Suggested reading</span></h2><ul class="books"><li><cite>Gravitational-Wave Physics and Astronomy: An Introduction to Theory, Experiment and Data Analysis</cite><p>Jolien D. E. Creighton &amp; Warren G. Anderson<br>2011</p></li>
+<li><cite>Gravitational Waves: Theory and Experiments</cite><p>Michele Maggiore<br>2008</p></li>
+<li><cite>Gravitational Waves: Astrophysics and Cosmology</cite><p>Michele Maggiore<br>2018</p></li></ul></section>
+    </aside>
+    <section id="outline">
+      <h2><span lang="zh-CN">教学进度</span><span lang="en">Weekly schedule</span></h2>
+      <ol><li><div class="week"><span lang="zh-CN">第 1–4 周</span><span lang="en">Weeks 1–4</span></div><div class="lesson"><h3><span lang="zh-CN">引力波与线性化引力</span><span lang="en">Gravitational waves and linearized gravity</span></h3><p><span lang="zh-CN">在线性近似下研究时空扰动，讨论引力波如何产生和传播。</span><span lang="en">Study small perturbations of spacetime and examine how gravitational waves are generated and how they propagate.</span></p></div></li>
+<li><div class="week"><span lang="zh-CN">第 5–8 周</span><span lang="en">Weeks 5–8</span></div><div class="lesson"><h3><span lang="zh-CN">致密双星的后牛顿近似</span><span lang="en">Post-Newtonian theory for compact binaries</span></h3><p><span lang="zh-CN">从牛顿引力出发，逐阶计入相对论修正，研究致密双星的轨道运动和引力辐射。</span><span lang="en">Start with Newtonian gravity and add relativistic corrections order by order to study orbital motion and gravitational radiation.</span></p></div></li>
+<li><div class="week"><span lang="zh-CN">第 9–12 周</span><span lang="en">Weeks 9–12</span></div><div class="lesson"><h3><span lang="zh-CN">黑洞微扰理论</span><span lang="en">Black hole perturbation theory</span></h3><p><span lang="zh-CN">研究黑洞背景时空上的微小扰动及其引力辐射。</span><span lang="en">Analyze small perturbations of a black hole spacetime and the gravitational waves they produce.</span></p></div></li>
+<li><div class="week"><span lang="zh-CN">第 13–16 周</span><span lang="en">Weeks 13–16</span></div><div class="lesson"><h3><span lang="zh-CN">数值相对论</span><span lang="en">Numerical relativity</span></h3><p><span lang="zh-CN">讨论如何数值求解爱因斯坦方程，模拟强引力场中的天体运动和引力波信号。</span><span lang="en">Explore how numerical solutions of Einstein’s equations can model motion and gravitational wave signals in strong gravitational fields.</span></p></div></li>
+<li><div class="week"><span lang="zh-CN">第 17–18 周</span><span lang="en">Weeks 17–18</span></div><div class="lesson"><h3><span lang="zh-CN">复习与考核</span><span lang="en">Review and assessment</span></h3><p><span lang="zh-CN">比较不同计算方法的适用范围，围绕引力波理论的前沿问题撰写研究报告。</span><span lang="en">Compare the regimes in which the different methods apply and prepare a report on a research topic in gravitational wave theory.</span></p></div></li></ol>
+    </section>
+  </div>
+  <div class="more"><h2><span lang="zh-CN">其他课程大纲</span><span lang="en">Other syllabi</span></h2><a href="calculus.html" data-local><span lang="zh-CN">微积分</span><span lang="en">Calculus</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a><a href="probability.html" data-local><span lang="zh-CN">概率论</span><span lang="en">Probability Theory</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a><a href="measure-theory.html" data-local><span lang="zh-CN">测度论</span><span lang="en">Measure Theory</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a><a href="numerical-relativity.html" data-local><span lang="zh-CN">数值相对论</span><span lang="en">Numerical Relativity</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></div>
+</main>
+<footer class="shell"><a class="to-teaching" href="index.html#teaching" data-local><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span class="full"><span lang="zh-CN">返回教学经历</span><span lang="en">Back to teaching</span></span><span class="brief"><span lang="zh-CN">教学</span><span lang="en">Teaching</span></span></a><a class="plain" href="#top"><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></footer>
+<script>(() => {
+  const html = document.documentElement;
+  const controls = [...document.querySelectorAll('[data-lang]')];
+  // Always derive links from their original paths, even when opened offline.
+  const links = [...document.querySelectorAll('a[data-local]')].map(a=>[a,a.getAttribute('href')]);
+  function update(lang) {
+    const zh = lang === 'zh-CN';
+    for (const [a,href] of links) {
+      a.setAttribute('href',zh ? href.replace('.html','.html?lang=zh') : href);
+    }
+    const topRow = [...document.querySelectorAll('#outline li')].find(row=>row.getBoundingClientRect().bottom>document.querySelector('header').offsetHeight);
+    const y = topRow?.getBoundingClientRect().top;
+    html.lang = lang;
+    const title = document.querySelector('h1 [lang="'+lang+'"]').textContent;
+    document.title = title + (zh ? ' · 冯学锋' : ' · Xuefeng Feng');
+    controls.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===lang)));
+    if (y<document.querySelector('header').offsetHeight+32 && window.scrollY>0)
+      window.scrollBy({top:topRow.getBoundingClientRect().top-y,behavior:'instant'});
+  }
+  const initial = new URL(location.href).searchParams.get('lang');
+  update(['zh','zh-cn'].includes(initial?.toLowerCase())?'zh-CN':'en');
+  controls.forEach(b=>b.addEventListener('click',()=>{
+    update(b.dataset.lang);
+    if(/^https?:$/.test(location.protocol)){
+      const url=new URL(location.href);
+      if(html.lang==='zh-CN') url.searchParams.set('lang','zh');
+      else url.searchParams.delete('lang');
+      history.replaceState(null,'',url);
+    }
+  }));
+})();
+</script>
+</body></html>
