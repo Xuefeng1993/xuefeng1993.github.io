@@ -404,6 +404,24 @@ dialog i{color:var(--accent);font-size:22px}
   .syllabus-link{gap:6px}
 }
 @media(max-width:360px){.key{font-size:12px}.key .book{display:none}html[lang=en] #teaching h2{font-size:25px}}
+</style><style>#dirac .tools .dirac-link{color:var(--accent);font-weight:550}
+#dirac .tools .dirac-link .icon{width:17px;height:17px}
+#dirac .tools .dirac-link:hover{color:var(--ink)}
+#dirac .tools .dirac-link:hover .icon{transform:translateY(-1px)}
+#dirac .tools>*{white-space:nowrap}
+@media(max-width:510px),(min-width:761px){
+  .papers[data-layout=tiles] #dirac .tools{display:grid;grid-template-columns:repeat(2,max-content);column-gap:20px;justify-items:start}
+}
+@media(max-width:510px){
+  #dirac .tools{display:grid;grid-template-columns:repeat(2,max-content);column-gap:22px;justify-items:start}
+}
+@media(max-width:380px),(min-width:761px) and (max-width:1050px){
+  .papers[data-layout=tiles] #dirac .tools{font-size:12.5px;column-gap:12px}
+  .papers[data-layout=tiles] #dirac .tools>*{gap:3px}
+}
+@media(min-width:761px) and (max-width:900px){
+  .papers[data-layout=tiles] #dirac .tools{display:flex;gap:0 14px}
+}
 </style></head>
 <body id="home">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -501,6 +519,7 @@ dialog i{color:var(--accent);font-size:22px}
       <p class="summary"><span lang="zh-CN">当传播速度随解本身变化时，什么条件能保证从小初值出发的解始终存在？</span><span lang="en">When wave speeds depend on the solution, what allows small initial data to evolve for all time?</span></p>
       <div class="tools">
         <button aria-expanded="false" aria-controls="dirac-guide"><span lang="zh-CN">论文导读</span><span lang="en">Reading guide</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+        <a class="dirac-link" href="dirac.html"><span lang="zh-CN">论文详解</span><span lang="en">Paper overview</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5c3.4-.9 6.4-.3 9 1.5 2.6-1.8 5.6-2.4 9-1.5v14c-3.4-.9-6.4-.3-9 1.5-2.6-1.8-5.6-2.4-9-1.5zM12 6v14M6 9l3 .5M6 12.5l3 .5"/></svg></a>
         
         <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.45958v1">arXiv<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         <a href="data:text/plain;charset=utf-8,%40misc%7Bdirac2026%2C%0A%20%20title%20%3D%20%7B%7BGlobal%20existence%20and%20null-component%20decay%20for%20quasilinear%20massless%20Dirac%20systems%20under%20projected%20null%20conditions%7D%7D%2C%0A%20%20author%20%3D%20%7BXuefeng%20Feng%20and%20Yunlong%20Zang%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20eprint%20%3D%20%7B2612.45958v1%7D%2C%0A%20%20archivePrefix%20%3D%20%7BarXiv%7D%2C%0A%20%20primaryClass%20%3D%20%7Bmath.AP%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Farxiv.org%2Fabs%2F2612.45958v1%7D%0A%7D%0A" download="dirac-2026.bib" title="下载引用 / Download citation">BibTeX<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -786,7 +805,7 @@ dialog i{color:var(--accent);font-size:22px}
   all('[data-related]').forEach(a => a.addEventListener('click', () => filterPapers(a.dataset.related)));
   function changeLanguage(lang) {
     root.lang = lang;
-    all('a.syllabus-link').forEach(a => {
+    all('a.syllabus-link, a.dirac-link').forEach(a => {
       const path = a.getAttribute('href').split('?')[0];
       a.setAttribute('href', path + (lang === 'zh-CN' ? '?lang=zh' : ''));
     });
@@ -800,7 +819,7 @@ dialog i{color:var(--accent);font-size:22px}
     const lang = b.dataset.lang;
     if (lang === root.lang) return;
     // Keep the current section in view when translated text changes the page height.
-    const target = sections.find(s => '#' + s.id === location.hash);
+    const target = location.hash === '#dirac' ? one('#dirac') : sections.find(s => '#' + s.id === location.hash);
     const top = target?.getBoundingClientRect().top;
     // Allow for a small viewport shift when the sticky toolbar takes focus.
     const nearTarget = top >= 0 && top < window.innerHeight + one('header').offsetHeight;
