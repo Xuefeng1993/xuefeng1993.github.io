@@ -440,6 +440,24 @@ dialog i{color:var(--accent);font-size:22px}
 @media(min-width:761px) and (max-width:900px){
   .papers[data-layout=tiles] #hamiltonian .tools{display:flex;gap:0 14px}
 }
+</style><style>#angular-velocity .tools .angular-link{color:var(--accent);font-weight:550}
+#angular-velocity .tools .angular-link .icon{width:17px;height:17px}
+#angular-velocity .tools .angular-link:hover{color:var(--ink)}
+#angular-velocity .tools .angular-link:hover .icon{transform:translateY(-1px)}
+#angular-velocity .tools>*{white-space:nowrap}
+@media(max-width:510px),(min-width:761px){
+  .papers[data-layout=tiles] #angular-velocity .tools{display:grid;grid-template-columns:repeat(2,max-content);column-gap:20px;justify-items:start}
+}
+@media(max-width:510px){
+  #angular-velocity .tools{display:grid;grid-template-columns:repeat(2,max-content);column-gap:22px;justify-items:start}
+}
+@media(max-width:380px),(min-width:761px) and (max-width:1050px){
+  .papers[data-layout=tiles] #angular-velocity .tools{font-size:12.5px;column-gap:12px}
+  .papers[data-layout=tiles] #angular-velocity .tools>*{gap:3px}
+}
+@media(min-width:761px) and (max-width:900px){
+  .papers[data-layout=tiles] #angular-velocity .tools{display:flex;gap:0 14px}
+}
 </style></head>
 <body id="home">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -571,6 +589,7 @@ dialog i{color:var(--accent);font-size:22px}
       <p class="summary"><span lang="zh-CN">直接给定两个黑洞视界上的角速度，能构造出怎样的初始数据？这些选择会怎样影响引力波形？</span><span lang="en">How does prescribing the angular velocity on each horizon shape the initial geometry and the gravitational waves that follow?</span></p>
       <div class="tools">
         <button aria-expanded="false" aria-controls="angular-velocity-guide"><span lang="zh-CN">论文导读</span><span lang="en">Reading guide</span><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+        <a class="angular-link" href="angular-velocity.html"><span lang="zh-CN">论文详解</span><span lang="en">Paper overview</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5c3.4-.9 6.4-.3 9 1.5 2.6-1.8 5.6-2.4 9-1.5v14c-3.4-.9-6.4-.3-9 1.5-2.6-1.8-5.6-2.4-9-1.5zM12 6v14M6 9l3 .5M6 12.5l3 .5"/></svg></a>
         <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1088/1361-6382/ae2414">DOI<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
         
         <a href="data:text/plain;charset=utf-8,%40article%7Bangularvelocity2025%2C%0A%20%20title%20%3D%20%7B%7BAngular%20velocity%20of%20rotating%20black%20holes%E2%80%94a%20new%20way%20to%20construct%20initial%20data%20for%20binary%20black%20holes%7D%7D%2C%0A%20%20author%20%3D%20%7BShuanglin%20Huang%20and%20Xuefeng%20Feng%20and%20Yun-Kau%20Lau%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20journal%20%3D%20%7BClassical%20and%20Quantum%20Gravity%7D%2C%0A%20%20volume%20%3D%20%7B42%7D%2C%0A%20%20pages%20%3D%20%7B235021%7D%2C%0A%20%20doi%20%3D%20%7B10.1088%2F1361-6382%2Fae2414%7D%0A%7D%0A" download="angular-velocity-2025.bib" title="下载引用 / Download citation">BibTeX<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
@@ -824,7 +843,7 @@ dialog i{color:var(--accent);font-size:22px}
   all('[data-related]').forEach(a => a.addEventListener('click', () => filterPapers(a.dataset.related)));
   function changeLanguage(lang) {
     root.lang = lang;
-    all('a.syllabus-link, a.dirac-link, a.pinn-link').forEach(a => {
+    all('a.syllabus-link, a.dirac-link, a.pinn-link, a.angular-link').forEach(a => {
       const path = a.getAttribute('href').split('?')[0];
       a.setAttribute('href', path + (lang === 'zh-CN' ? '?lang=zh' : ''));
     });
@@ -838,7 +857,7 @@ dialog i{color:var(--accent);font-size:22px}
     const lang = b.dataset.lang;
     if (lang === root.lang) return;
     // Keep the current section in view when translated text changes the page height.
-    const target = location.hash === '#hamiltonian' ? one('#hamiltonian') : location.hash === '#dirac' ? one('#dirac') : sections.find(s => '#' + s.id === location.hash);
+    const target = location.hash === '#angular-velocity' ? one('#angular-velocity') : location.hash === '#hamiltonian' ? one('#hamiltonian') : location.hash === '#dirac' ? one('#dirac') : sections.find(s => '#' + s.id === location.hash);
     const top = target?.getBoundingClientRect().top;
     // Allow for a small viewport shift when the sticky toolbar takes focus.
     const nearTarget = top >= 0 && top < window.innerHeight + one('header').offsetHeight;
